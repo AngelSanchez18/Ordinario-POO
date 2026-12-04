@@ -1,4 +1,5 @@
 package objetos;
+import personajes.Jugador;
 
 public abstract class Objeto {
     public String nombre;
@@ -8,6 +9,8 @@ public abstract class Objeto {
         this.nombre = nombre;
         this.peso = peso;
     }
+
+    public abstract void usar(Jugador jugador);
 
     public abstract String descripcion();
     

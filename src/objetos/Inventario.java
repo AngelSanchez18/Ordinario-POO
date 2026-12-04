@@ -1,6 +1,32 @@
 package objetos;
 import java.util.ArrayList;
+import personajes.Jugador;
+import java.util.Scanner;
 
 public class Inventario {
-    ArrayList<Objeto> inventario;
+    public Scanner scanner = new Scanner(System.in);
+    public int capacidadMaxima;
+    public int capacidadActual;
+    public ArrayList<Objeto> inventario;
+
+    public Inventario(int capacidadMaxima){
+        this.capacidadMaxima = capacidadMaxima;
+        this.capacidadActual = 0;
+        this.inventario = new ArrayList<Objeto>();
+    }
+
+    public void seleccionarObjeto(Jugador jugador){
+        System.out.println("Selecciona un objeto del inventario:");
+        for(int i = 0; i < inventario.size(); i++){
+            System.out.println((i+1) + ". " + inventario.get(i).getNombre());
+        }
+        System.out.println("Ingresa el numero del objeto que deseas usar: ");    
+        int opcion = scanner.nextInt();
+        if(opcion > 0 && opcion <= inventario.size()){
+            Objeto objetoSeleccionado = inventario.get(opcion - 1);
+            objetoSeleccionado.usar(jugador);
+        }else{
+            System.out.println("Opcion invalida");
+        }
+    }
 }
