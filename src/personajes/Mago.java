@@ -12,11 +12,11 @@ public class Mago extends Jugador{
 
     @Override 
     public int ataque(){
-        if(nivelMana >= 0){
-            nivelMana--;
+        if(nivelMana >= 10){
+            nivelMana -= 10;
             return (2*nivelMagia + nivel);
         }else{
-            System.out.println("Se acabo el mana");
+            System.out.println("Se acabo el mana, el mago le da un ataque de ansiedad y su hechizo sale mal");
             return 0;
         }
         
