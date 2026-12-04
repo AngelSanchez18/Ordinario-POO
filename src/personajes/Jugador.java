@@ -3,21 +3,40 @@ import objetos.Arma;
 import objetos.Inventario;
 
 public abstract class Jugador extends Personaje{
-    public Arma armaActual;
-    public Inventario inventario;
+    private Arma armaActual;
+    private final Inventario inventario;
 
     public Jugador(String nombre, int vidaMaxima, int nivel){
         super(nombre, vidaMaxima, nivel);
+        inventario = new Inventario(nivel);
     }
 
-    public abstract void armaCorrecta(Arma arma);
+    public abstract boolean armaCorrecta(Arma arma);
 
     public void seleccionarObjeto(){
         inventario.seleccionarObjeto(this);
     }    
 
-    public void setArmaActual(Arma arma){
-        this.armaActual = arma;
+    public Arma getArmaActual(){
+        return armaActual;
     }
-    
+
+    public Inventario getInventario(){
+        return inventario;
+    }
+
+    public final void setArmaActual(Arma arma){
+        // null permite desequipar el arma.
+        if(arma == null || armaCorrecta(arma)){
+            this.armaActual = arma;
+        }
+    }
+
+    public int getVidaActual(){
+        return vidaActual;
+    }
+
+    public int getVidaMaxima(){
+        return vidaMaxima;
+    }
 }

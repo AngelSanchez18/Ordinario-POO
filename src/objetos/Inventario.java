@@ -1,18 +1,47 @@
 package objetos;
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.Objects;
 import personajes.Jugador;
 import java.util.Scanner;
 
 public class Inventario {
-    public Scanner scanner = new Scanner(System.in);
-    public int capacidadMaxima;
-    public int capacidadActual;
-    public ArrayList<Objeto> inventario;
+    private final Scanner scanner = new Scanner(System.in);
+    // La capacidad representa la cantidad maxima de objetos, no su peso.
+    private final int capacidadMaxima;
+    private final List<Objeto> inventario;
 
     public Inventario(int capacidadMaxima){
+        if(capacidadMaxima < 0){
+            throw new IllegalArgumentException("La capacidad no puede ser negativa");
+        }
         this.capacidadMaxima = capacidadMaxima;
-        this.capacidadActual = 0;
         this.inventario = new ArrayList<Objeto>();
+    }
+
+    public int getCapacidadMaxima(){
+        return capacidadMaxima;
+    }
+
+    public int getCapacidadActual(){
+        return inventario.size();
+    }
+
+    public List<Objeto> getInventario(){
+        return Collections.unmodifiableList(inventario);
+    }
+
+    public boolean agregarObjeto(Objeto objeto){
+        Objects.requireNonNull(objeto, "El objeto no puede ser null");
+        if(getCapacidadActual() >= capacidadMaxima){
+            return false;
+        }
+        return inventario.add(objeto);
+    }
+
+    public boolean eliminarObjeto(Objeto objeto){
+        return inventario.remove(objeto);
     }
 
     public void seleccionarObjeto(Jugador jugador){
