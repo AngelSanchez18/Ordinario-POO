@@ -33,6 +33,8 @@ public abstract class Personaje{
         }
     }
 
+    public abstract void morir();
+
     public boolean estaVivo(){
         return vidaActual > 0;
     }

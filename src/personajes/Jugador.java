@@ -39,4 +39,9 @@ public abstract class Jugador extends Personaje{
     public int getVidaMaxima(){
         return vidaMaxima;
     }
+
+    public void morir(){
+        vidaActual = 0;
+        inventario.limpiarInventario();
+    }
 }

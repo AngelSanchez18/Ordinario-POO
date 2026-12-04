@@ -20,10 +20,11 @@ public abstract class Enemigo extends Personaje{
     }
 
     public void reirseJugador(){
-
+        System.out.println(nombre + " se rie de ti, eres un debil");
     }
 
-    public void curarse(){
-
+    public void morir(){
+        vidaActual = 0;
+        System.out.println(nombre + " ha sido exterminado.");
     }
 }

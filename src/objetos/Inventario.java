@@ -58,4 +58,8 @@ public class Inventario {
             System.out.println("Opcion invalida");
         }
     }
+
+    public void limpiarInventario(){
+        inventario.clear();
+    }
 }
