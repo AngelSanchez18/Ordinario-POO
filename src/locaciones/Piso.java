@@ -22,6 +22,10 @@ public class Piso {
         return Collections.unmodifiableList(objetosTirados);
     }
 
+    public void limpiar(){
+        objetosTirados.clear();
+    }
+
     public void listarObjetos(){
         if(objetosTirados.isEmpty()){
             System.out.println("No hay objetos en el piso.");

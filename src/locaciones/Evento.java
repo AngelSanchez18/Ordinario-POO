@@ -1,14 +1,13 @@
 package locaciones;
-import personajes.Jugador;
 
 public class Evento {
-    protected Jugador atacante;
-    protected Jugador atacado;
+    protected String jugadorAtacante;
+    protected String jugadorAtacado;
     protected int danoHecho;
 
-    public Evento(Jugador atacante, Jugador atacado, int danoHecho){
-        this.atacante = atacante;
-        this.atacado = atacado;
+    public Evento(String jugadorAtacante, String jugadorAtacado, int danoHecho){
+        this.jugadorAtacante = jugadorAtacante;
+        this.jugadorAtacado = jugadorAtacado;
         this.danoHecho = danoHecho;
     }
 }

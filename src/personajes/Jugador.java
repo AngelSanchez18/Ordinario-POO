@@ -1,5 +1,6 @@
 package personajes;
 import locaciones.Piso;
+import locaciones.Equipo;
 import objetos.Objeto;
 import objetos.Arma;
 import objetos.Inventario;
@@ -8,6 +9,7 @@ public abstract class Jugador extends Personaje{
     private Arma armaActual;
     private final Inventario inventario;
     private Piso pisoActual;
+    private Equipo equipo;
 
     public Jugador(String nombre, int vidaMaxima, int nivel){
         super(nombre, vidaMaxima, nivel);
@@ -52,7 +54,15 @@ public abstract class Jugador extends Personaje{
     }
 
     public void setPisoActual(Piso piso){
-        this.pisoActual = java.util.Objects.requireNonNull(piso, "El piso no puede ser null");
+        this.pisoActual = piso;
+    }
+
+    public Equipo getEquipo(){
+        return equipo;
+    }
+
+    public void setEquipo(Equipo equipo){
+        this.equipo = equipo;
     }
 
     public final void setArmaActual(Arma arma){
@@ -80,5 +90,8 @@ public abstract class Jugador extends Personaje{
         }
         // Sin un piso asignado se conservan los objetos para no perderlos.
         setArmaActual(null);
+        if(equipo != null){
+            equipo.comprobarDerrota();
+        }
     }
 }

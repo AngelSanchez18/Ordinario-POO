@@ -5,7 +5,8 @@ import objetos.Objeto;
 public class Mazmorra{
     private final String nombre;
     private Equipo equipo;
-    private final Historial historial;
+    private Historial historial;
+    private boolean eliminada;
     private Piso piso;
 
     public Mazmorra(String nombre, Equipo equipo){
@@ -13,9 +14,9 @@ public class Mazmorra{
             throw new IllegalArgumentException("El nombre no puede estar vacio");
         }
         this.nombre = nombre;
+        historial = new Historial();
         setEquipo(equipo);
         setPiso(new Piso());
-        historial = new Historial();
     }
 
     public String getNombre(){
@@ -27,9 +28,20 @@ public class Mazmorra{
     }
 
     public final void setEquipo(Equipo equipo){
-        this.equipo = Objects.requireNonNull(equipo, "El equipo no puede ser null");
-        if(piso != null){
-            this.equipo.setPisoActual(piso);
+        comprobarActiva();
+        if(this.equipo == equipo){
+            return;
+        }
+        if(this.equipo != null){
+            this.equipo.desvincularMazmorra();
+        }
+        this.equipo = equipo;
+        if(equipo != null){
+            equipo.vincularMazmorra(this);
+            equipo.setHistorial(historial);
+            if(piso != null){
+                equipo.setPisoActual(piso);
+            }
         }
     }
 
@@ -42,11 +54,41 @@ public class Mazmorra{
     }
 
     public final void setPiso(Piso piso){
+        comprobarActiva();
         this.piso = Objects.requireNonNull(piso, "El piso no puede ser null");
-        equipo.setPisoActual(this.piso);
+        if(equipo != null){
+            equipo.setPisoActual(this.piso);
+        }
     }
 
     public void agregarObjetoAlPiso(Objeto objeto){
+        comprobarActiva();
         piso.agregarObjeto(objeto);
+    }
+
+    public boolean estaEliminada(){
+        return eliminada;
+    }
+
+    public void eliminar(){
+        if(eliminada){
+            return;
+        }
+        if(equipo != null){
+            Equipo anterior = equipo;
+            setEquipo(null);
+            anterior.disolver();
+        }
+        piso.limpiar();
+        historial.eliminar();
+        piso = null;
+        historial = null;
+        eliminada = true;
+    }
+
+    private void comprobarActiva(){
+        if(eliminada){
+            throw new IllegalStateException("La mazmorra fue eliminada");
+        }
     }
 }
