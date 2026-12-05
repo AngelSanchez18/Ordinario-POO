@@ -1,5 +1,6 @@
 package locaciones;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import objetos.Objeto;
 
@@ -15,6 +16,10 @@ public class Piso {
             throw new IllegalArgumentException("El objeto no puede ser nulo");
         }
         objetosTirados.add(objeto);
+    }
+
+    public List<Objeto> getObjetosTirados(){
+        return Collections.unmodifiableList(objetosTirados);
     }
 
     public void listarObjetos(){

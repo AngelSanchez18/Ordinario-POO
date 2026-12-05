@@ -14,6 +14,21 @@ public abstract class Personaje{
     }
 
     public abstract int ataque();
+
+    public void atacar(Personaje objetivo){
+        if(objetivo == null){
+            throw new IllegalArgumentException("El objetivo no puede ser nulo");
+        }
+        if(!estaVivo()){
+            System.out.println("Los muertos no pueden atacar");
+            return;
+        }
+        if(objetivo == this){
+            System.out.println("No puedes atacarte a ti mismo");
+            return;
+        }
+        objetivo.recibirAtaque(ataque());
+    }
     
     public void recibirAtaque(int ataque){
         if(!estaVivo()){
@@ -28,8 +43,8 @@ public abstract class Personaje{
 
         vidaActual = vidaActual - ataque;
         if(vidaActual <= 0){
-            System.out.println(nombre + " ha sido exterminado.");
             vidaActual = 0;
+            morir();
         }
     }
 

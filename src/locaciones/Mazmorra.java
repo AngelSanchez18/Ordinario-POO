@@ -28,6 +28,9 @@ public class Mazmorra{
 
     public final void setEquipo(Equipo equipo){
         this.equipo = Objects.requireNonNull(equipo, "El equipo no puede ser null");
+        if(piso != null){
+            this.equipo.setPisoActual(piso);
+        }
     }
 
     public Historial getHistorial(){
@@ -40,6 +43,7 @@ public class Mazmorra{
 
     public final void setPiso(Piso piso){
         this.piso = Objects.requireNonNull(piso, "El piso no puede ser null");
+        equipo.setPisoActual(this.piso);
     }
 
     public void agregarObjetoAlPiso(Objeto objeto){

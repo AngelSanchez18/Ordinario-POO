@@ -5,6 +5,7 @@ import personajes.Jugador;
 public class Equipo {
     private String nombre;
     private ArrayList<Jugador> miembros;
+    private Piso pisoActual;
 
     public Equipo(String nombre) {
         this.nombre = nombre;
@@ -24,6 +25,16 @@ public class Equipo {
             throw new IllegalArgumentException("El jugador no puede ser nulo");
         }
         miembros.add(jugador);
+        if(pisoActual != null){
+            jugador.setPisoActual(pisoActual);
+        }
+    }
+
+    public void setPisoActual(Piso piso){
+        this.pisoActual = java.util.Objects.requireNonNull(piso, "El piso no puede ser null");
+        for(Jugador jugador : miembros){
+            jugador.setPisoActual(piso);
+        }
     }
 
     public void listarMiembros() {
