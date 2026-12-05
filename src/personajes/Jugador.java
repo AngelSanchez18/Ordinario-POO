@@ -17,6 +17,25 @@ public abstract class Jugador extends Personaje{
         inventario.seleccionarObjeto(this);
     }    
 
+    public void recibirAtaque(int ataque){
+        if(!estaVivo()){
+            System.out.println("Dejalo, ya esta muerto");
+            return;
+        }
+
+        if(ataque < 0){
+            System.out.println("No puedes atacar con un valor negativo");
+            return;
+        }
+
+        vidaActual = vidaActual - ataque;
+        if(vidaActual <= 0){
+            System.out.println(nombre + " ha sido exterminado.");
+            vidaActual = 0;
+            morir();
+        }
+    }    
+
     public Arma getArmaActual(){
         return armaActual;
     }

@@ -42,4 +42,8 @@ public abstract class Personaje{
     public int getNivel(){
         return nivel;
     }
+
+    public String getNombre(){
+        return nombre;
+    }
 }

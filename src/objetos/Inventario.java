@@ -34,8 +34,8 @@ public class Inventario {
 
     public boolean agregarObjeto(Objeto objeto){
         Objects.requireNonNull(objeto, "El objeto no puede ser null");
-        if(getCapacidadActual() >= capacidadMaxima){
-            return false;
+        if(getCapacidadActual() + objeto.getPeso() > capacidadMaxima){
+            throw new IllegalStateException("No hay suficiente espacio en el inventario para agregar este objeto");
         }
         return inventario.add(objeto);
     }
@@ -60,6 +60,7 @@ public class Inventario {
     }
 
     public void limpiarInventario(){
+        
         inventario.clear();
     }
 }

@@ -16,4 +16,15 @@ public class Piso {
         }
         objetosTirados.add(objeto);
     }
+
+    public void listarObjetos(){
+        if(objetosTirados.isEmpty()){
+            System.out.println("No hay objetos en el piso.");
+        } else {
+            System.out.println("Objetos en el piso:");
+            for(Objeto objeto : objetosTirados){
+                System.out.println("- " + objeto.getNombre());
+            }
+        }
+    }
 }

@@ -1,6 +1,6 @@
 package locaciones;
-
 import java.util.Objects;
+import objetos.Objeto;
 
 public class Mazmorra{
     private final String nombre;
@@ -8,13 +8,13 @@ public class Mazmorra{
     private final Historial historial;
     private Piso piso;
 
-    public Mazmorra(String nombre, Equipo equipo, Piso piso){
+    public Mazmorra(String nombre, Equipo equipo){
         if(nombre == null || nombre.trim().isEmpty()){
             throw new IllegalArgumentException("El nombre no puede estar vacio");
         }
         this.nombre = nombre;
         setEquipo(equipo);
-        setPiso(piso);
+        setPiso(new Piso());
         historial = new Historial();
     }
 
@@ -41,5 +41,8 @@ public class Mazmorra{
     public final void setPiso(Piso piso){
         this.piso = Objects.requireNonNull(piso, "El piso no puede ser null");
     }
-    
+
+    public void agregarObjetoAlPiso(Objeto objeto){
+        piso.agregarObjeto(objeto);
+    }
 }
