@@ -1,47 +1,74 @@
 package locaciones;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 import java.util.Objects;
 import objetos.Objeto;
 
 public class Mazmorra{
     private final String nombre;
-    private Equipo equipo;
+    private final ArrayList<Equipo> equipos = new ArrayList<>();
     private Historial historial;
     private boolean eliminada;
     private Piso piso;
 
-    public Mazmorra(String nombre, Equipo equipo){
+    public Mazmorra(String nombre){
         if(nombre == null || nombre.trim().isEmpty()){
             throw new IllegalArgumentException("El nombre no puede estar vacio");
         }
         this.nombre = nombre;
         historial = new Historial();
-        setEquipo(equipo);
-        setPiso(new Piso());
+        piso = new Piso();
+    }
+
+    public Mazmorra(String nombre, Equipo equipo){
+        this(nombre);
+        if(equipo != null){
+            agregarEquipo(equipo);
+        }
     }
 
     public String getNombre(){
         return nombre;
     }
 
-    public Equipo getEquipo(){
-        return equipo;
+    public List<Equipo> getEquipos(){
+        return Collections.unmodifiableList(equipos);
     }
 
+    public final void agregarEquipo(Equipo equipo){
+        comprobarActiva();
+        Objects.requireNonNull(equipo, "El equipo no puede ser null");
+        if(!equipos.contains(equipo)){
+            equipo.vincularMazmorra(this);
+            equipos.add(equipo);
+            equipo.setHistorial(historial);
+            equipo.setPisoActual(piso);
+        }
+    }
+
+    public final void retirarEquipo(Equipo equipo){
+        comprobarActiva();
+        if(equipos.remove(equipo)){
+            equipo.desvincularMazmorra();
+        }
+    }
+
+    // Compatibilidad con partidas de un solo equipo.
+    public Equipo getEquipo(){
+        return equipos.isEmpty() ? null : equipos.get(0);
+    }
+
+    /** Deja solo el equipo indicado, o ninguno si es null. */
     public final void setEquipo(Equipo equipo){
         comprobarActiva();
-        if(this.equipo == equipo){
-            return;
-        }
-        if(this.equipo != null){
-            this.equipo.desvincularMazmorra();
-        }
-        this.equipo = equipo;
-        if(equipo != null){
-            equipo.vincularMazmorra(this);
-            equipo.setHistorial(historial);
-            if(piso != null){
-                equipo.setPisoActual(piso);
+        for(Equipo actual : new ArrayList<>(equipos)){
+            if(actual != equipo){
+                retirarEquipo(actual);
             }
+        }
+        if(equipo != null){
+            agregarEquipo(equipo);
         }
     }
 
@@ -56,7 +83,7 @@ public class Mazmorra{
     public final void setPiso(Piso piso){
         comprobarActiva();
         this.piso = Objects.requireNonNull(piso, "El piso no puede ser null");
-        if(equipo != null){
+        for(Equipo equipo : equipos){
             equipo.setPisoActual(this.piso);
         }
     }
@@ -74,10 +101,8 @@ public class Mazmorra{
         if(eliminada){
             return;
         }
-        if(equipo != null){
-            Equipo anterior = equipo;
-            setEquipo(null);
-            anterior.disolver();
+        for(Equipo equipo : new ArrayList<>(equipos)){
+            equipo.disolver();
         }
         piso.limpiar();
         historial.eliminar();

@@ -1,6 +1,7 @@
 package personajes;
 import locaciones.Piso;
 import locaciones.Equipo;
+import locaciones.Evento;
 import objetos.Objeto;
 import objetos.Arma;
 import objetos.Inventario;
@@ -17,6 +18,13 @@ public abstract class Jugador extends Personaje{
     }
 
     public abstract boolean armaCorrecta(Arma arma);
+
+    public Evento atacar(Personaje objetivo, Arma armaActual){
+        if(armaActual == null){
+            throw new IllegalArgumentException("El arma no puede ser nula");
+        }
+        return realizarAtaque(objetivo, armaActual.getDanoBase());
+    }
 
     public void seleccionarObjeto(){
         inventario.seleccionarObjeto(this);

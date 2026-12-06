@@ -19,35 +19,41 @@ public abstract class Personaje{
 
     public abstract int ataque();
 
-    public void atacar(Personaje objetivo){
+    public Evento atacar(Personaje objetivo){
+        return realizarAtaque(objetivo, 0);
+    }
+
+    protected final Evento realizarAtaque(Personaje objetivo, int danoAdicional){
         if(objetivo == null){
             throw new IllegalArgumentException("El objetivo no puede ser nulo");
         }
         if(!estaVivo()){
             System.out.println("Los muertos no pueden atacar");
-            return;
+            return null;
         }
         if(objetivo == this){
             System.out.println("No puedes atacarte a ti mismo");
-            return;
+            return null;
         }
         if(!objetivo.estaVivo()){
             System.out.println("Dejalo, ya esta muerto");
-            return;
+            return null;
         }
-        int dano = ataque();
+        int dano = ataque() + danoAdicional;
         Historial historialAtacante = historial;
         Historial historialObjetivo = objetivo.historial;
+        int vidaAnterior = objetivo.vidaActual;
         objetivo.recibirAtaque(dano);
         if(dano < 0){
-            return;
+            return null;
         }
-        Evento evento = new Evento(nombre, objetivo.nombre, dano);
+        Evento evento = new Evento(nombre, objetivo.nombre, dano, vidaAnterior, objetivo.vidaActual);
         historialAtacante.registrarAtaque(evento);
         // La muerte puede eliminar la mazmorra y desconectar a los participantes.
         if(historialObjetivo != historialAtacante){
             historialObjetivo.registrarAtaque(evento);
         }
+        return evento;
     }
     
     public void recibirAtaque(int ataque){

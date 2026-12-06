@@ -58,7 +58,7 @@ public class Equipo {
 
     void vincularMazmorra(Mazmorra mazmorra){
         if(this.mazmorra != null && this.mazmorra != mazmorra){
-            this.mazmorra.setEquipo(null);
+            this.mazmorra.retirarEquipo(this);
         }
         this.mazmorra = mazmorra;
     }
@@ -83,7 +83,7 @@ public class Equipo {
 
     public void disolver(){
         if(mazmorra != null){
-            mazmorra.setEquipo(null);
+            mazmorra.retirarEquipo(this);
         }
         for(Jugador jugador : new ArrayList<>(miembros)){
             retirarMiembro(jugador);
@@ -106,7 +106,11 @@ public class Equipo {
 
     public void comprobarDerrota(){
         if(mazmorra != null && estaDerrotado()){
-            mazmorra.eliminar();
+            Mazmorra actual = mazmorra;
+            disolver();
+            if(actual.getEquipos().isEmpty()){
+                actual.eliminar();
+            }
         }
     }
 

@@ -23,8 +23,7 @@ public class Guerrero extends Jugador{
 
     @Override 
     public int ataque(){
-        Arma arma = getArmaActual();
-        return fuerza + 2*getNivel() + (arma != null ? arma.getDanoBase() : 0);
+        return fuerza + 2*getNivel();
     }
 
     public int getFuerza(){
