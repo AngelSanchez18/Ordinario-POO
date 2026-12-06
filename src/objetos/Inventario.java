@@ -8,7 +8,7 @@ import java.util.Scanner;
 
 public class Inventario {
     private final Scanner scanner = new Scanner(System.in);
-    // La capacidad representa la cantidad maxima de objetos, no su peso.
+    // La capacidad se mide en unidades de peso.
     private final int capacidadMaxima;
     private final List<Objeto> inventario;
 
@@ -25,7 +25,7 @@ public class Inventario {
     }
 
     public int getCapacidadActual(){
-        return inventario.size();
+        return inventario.stream().mapToInt(Objeto::getPeso).sum();
     }
 
     public List<Objeto> getInventario(){
@@ -34,7 +34,7 @@ public class Inventario {
 
     public boolean agregarObjeto(Objeto objeto){
         Objects.requireNonNull(objeto, "El objeto no puede ser null");
-        if(getCapacidadActual() + objeto.getPeso() > capacidadMaxima){
+        if(objeto.getPeso() > capacidadMaxima - getCapacidadActual()){
             throw new IllegalStateException("No hay suficiente espacio en el inventario para agregar este objeto");
         }
         return inventario.add(objeto);

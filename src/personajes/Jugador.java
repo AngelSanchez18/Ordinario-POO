@@ -8,7 +8,7 @@ import objetos.Inventario;
 
 public abstract class Jugador extends Personaje{
     private Arma armaActual;
-    private final Inventario inventario;
+    private Inventario inventario;
     private Piso pisoActual;
     private Equipo equipo;
 
@@ -27,7 +27,9 @@ public abstract class Jugador extends Personaje{
     }
 
     public void seleccionarObjeto(){
-        inventario.seleccionarObjeto(this);
+        if(inventario != null){
+            inventario.seleccionarObjeto(this);
+        }
     }    
 
     public void recibirAtaque(int ataque){
@@ -90,13 +92,16 @@ public abstract class Jugador extends Personaje{
 
     public void morir(){
         vidaActual = 0;
+        if(inventario == null){
+            return;
+        }
         if(pisoActual != null){
             for(Objeto objeto : inventario.getInventario()){
                 pisoActual.agregarObjeto(objeto);
             }
-            inventario.limpiarInventario();
         }
-        // Sin un piso asignado se conservan los objetos para no perderlos.
+        inventario.limpiarInventario();
+        inventario = null;
         setArmaActual(null);
         if(equipo != null){
             equipo.comprobarDerrota();

@@ -24,10 +24,11 @@ public class Pocion extends Objeto{
             return;
         }
 
-        jugador.vidaActual = jugador.getVidaActual() + cantidadCurada;
-        if(jugador.vidaActual > jugador.getVidaMaxima()){
-            jugador.vidaActual = jugador.getVidaMaxima();
+        if(!jugador.getInventario().eliminarObjeto(this)){
+            System.out.println("La poción no está en tu inventario.");
+            return;
         }
+        jugador.vidaActual += Math.min(cantidadCurada, jugador.getVidaMaxima() - jugador.getVidaActual());
     }
 
     public int getCantidadCurada(){

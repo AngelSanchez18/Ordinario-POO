@@ -4,10 +4,12 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 import objetos.Objeto;
+import personajes.Enemigo;
 
 public class Mazmorra{
     private final String nombre;
     private final ArrayList<Equipo> equipos = new ArrayList<>();
+    private final ArenaEnemigos arena = new ArenaEnemigos();
     private Historial historial;
     private boolean eliminada;
     private Piso piso;
@@ -70,6 +72,16 @@ public class Mazmorra{
         if(equipo != null){
             agregarEquipo(equipo);
         }
+    }
+
+    public void agregarEnemigo(Enemigo enemigo){
+        comprobarActiva();
+        arena.agregarEnemigo(enemigo);
+        enemigo.setHistorial(historial);
+    }
+
+    public List<Enemigo> getEnemigos(){
+        return arena.getEnemigos();
     }
 
     public Historial getHistorial(){

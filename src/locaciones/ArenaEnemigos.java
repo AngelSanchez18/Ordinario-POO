@@ -1,5 +1,7 @@
 package locaciones;
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 import personajes.Enemigo;
 
 public class ArenaEnemigos {
@@ -7,6 +9,10 @@ public class ArenaEnemigos {
 
     public ArenaEnemigos(){
         enemigos = new ArrayList<Enemigo>();
+    }
+
+    public List<Enemigo> getEnemigos(){
+        return Collections.unmodifiableList(enemigos);
     }
 
     public void agregarEnemigo(Enemigo enemigo){

@@ -23,8 +23,7 @@ public class Equipo {
             return;
         }
         if (estaLleno()) {
-            System.out.println("El equipo ya tiene 3 miembros. No se puede agregar más.");
-            return;
+            throw new IllegalStateException("El equipo ya tiene 3 miembros");
         }
         if (jugador == null) {
             throw new IllegalArgumentException("El jugador no puede ser nulo");
